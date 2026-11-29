@@ -1,0 +1,71 @@
+/*
+    Reading Universe
+    Arquivo: temas.css
+
+    Cores de cada tema. O tema escuro (padrão) fica em global.css.
+    Carregue este arquivo DEPOIS dos outros CSS da página.
+*/
+
+:root {
+    color-scheme: dark;
+}
+
+:root[data-tema="claro"] {
+    color-scheme: light;
+    --bg-principal: #f4f1fa;
+    --bg-card: #ffffff;
+    --bg-lateral: #ffffff;
+    --bg-realce: rgba(91, 42, 138, 0.06);
+    --bg-bolha: #ece6f7;
+    --fundo-pagina: linear-gradient(180deg, #f4f1fa, #e9e2f6);
+    --text-main: #241a3a;
+    --text-muted: #5f5578;
+    --border-color: #d9d0ec;
+    --purple-hover: #7e22ce;
+    --text-pink: #be185d;
+}
+
+:root[data-tema="sepia"] {
+    color-scheme: light;
+    --bg-principal: #f1e7d0;
+    --bg-card: #f8f0dc;
+    --bg-lateral: #eadcbc;
+    --bg-realce: rgba(90, 60, 20, 0.07);
+    --bg-bolha: #eadcbc;
+    --fundo-pagina: linear-gradient(180deg, #f1e7d0, #e8dbb9);
+    --text-main: #3b2f22;
+    --text-muted: #6b5a45;
+    --border-color: #d6c6a0;
+    --purple-hover: #7a3a9c;
+    --text-pink: #a3345a;
+}
+
+:root[data-tema="contraste"] {
+    color-scheme: dark;
+    --bg-principal: #000000;
+    --bg-card: #000000;
+    --bg-lateral: #000000;
+    --bg-realce: rgba(255, 255, 255, 0.1);
+    --bg-bolha: #1a1a1a;
+    --fundo-pagina: #000000;
+    --text-main: #ffffff;
+    --text-muted: #e6e6e6;
+    --border-color: #ffffff;
+    --purple-primary: #5b21b6;
+    --purple-hover: #ffd400;
+    --text-pink: #ffd400;
+}
+
+/* Amostras de cor dos botões de tema (não mudam com o tema) */
+.tema-amostra {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #7a7a7a;
+    border-radius: 50%;
+}
+
+.amostra-escuro { background: #0f0f12; }
+.amostra-claro { background: #f4f1fa; }
+.amostra-sepia { background: #f1e7d0; }
+.amostra-contraste { background: linear-gradient(135deg, #000 50%, #ffd400 50%); }
+.amostra-auto { background: linear-gradient(90deg, #0f0f12 50%, #f4f1fa 50%); }

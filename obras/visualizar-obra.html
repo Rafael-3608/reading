@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ler obra | Reading Universe</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/leitura.css">
+
+    <script src="../js/utils/api.js" defer></script>
+    <script src="../js/utils/favoritos.js" defer></script>
+    <script src="../js/utils/tempo.js" defer></script>
+    <script src="../js/auth/sessao.js" defer></script>
+    <script src="../js/obras/visualizar_obra.js" defer></script>
+    <link rel="icon" type="image/png" href="../imagens/logo-64.png">
+    <link rel="stylesheet" href="../css/temas.css">
+    <script src="../js/utils/tema.js"></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="../index.html" class="logo"><img src="../imagens/logo-64.png" alt="" class="logo-img" width="40" height="40"><span>Reading Universe</span></a>
+
+        <nav>
+            <a href="../leitores/leitores.html">Minha biblioteca</a>
+            <a href="#" id="link-editar" hidden>Editar obra</a>
+        </nav>
+    </header>
+
+    <main class="reader-container">
+        <div class="leitura-ferramentas">
+            <span>Tema</span>
+            <div data-seletor-tema="compacto"></div>
+        </div>
+
+        <article id="obra" hidden>
+            <p id="obra-status" class="hero-subtitle"></p>
+            <h1 id="obra-titulo"></h1>
+            <p id="obra-autor" class="obra-autor"></p>
+            <div id="obra-acoes" class="obra-acoes"></div>
+            <p id="obra-sinopse" class="obra-sinopse"></p>
+
+            <section id="obra-capitulos"></section>
+        </article>
+
+        <p id="mensagem-leitura" class="mensagem" role="status"></p>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Reading Universe. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Sua área pessoal no Reading Universe.">
+
+    <title>Início | Reading Universe</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/leitores.css">
+
+    <script src="../js/utils/api.js" defer></script>
+    <script src="../js/auth/sessao.js" defer></script>
+    <script src="../js/utils/avatar.js" defer></script>
+    <script src="../js/utils/favoritos.js" defer></script>
+    <script src="../js/utils/tempo.js" defer></script>
+    <script src="../js/leitores/kits.js" defer></script>
+    <script src="../js/leitores/biblioteca.js" defer></script>
+    <script src="../js/leitores/catalogo.js" defer></script>
+    <script src="../js/leitores/academico.js" defer></script>
+    <script src="../js/leitores/perfil.js" defer></script>
+    <script src="../js/leitores/favoritas.js" defer></script>
+    <script src="../js/leitores/continuar.js" defer></script>
+    <script src="../js/leitores/chat.js" defer></script>
+    <script src="../js/auth/logout.js" defer></script>
+    <script src="../js/leitores/secoes.js" defer></script>
+    <link rel="icon" type="image/png" href="../imagens/logo-64.png">
+    <link rel="stylesheet" href="../css/temas.css">
+    <script src="../js/utils/tema.js"></script>
+</head>
+
+<body class="app-page">
+
+    <div class="app-layout">
+
+        <!-- Barra lateral -->
+        <aside class="sidebar" aria-label="Menu lateral">
+
+            <a href="../index.html" class="side-logo">
+                <img src="../imagens/logo-64.png" alt="" class="logo-img" width="40" height="40">
+                <span>Reading Universe</span>
+            </a>
+
+            <div class="side-saudacao">
+                <span id="avatar-lateral" class="avatar avatar-mini" aria-hidden="true"></span>
+                <p>Olá, <strong id="saudacao-nome">leitor</strong>!</p>
+            </div>
+
+            <nav class="side-nav" aria-label="Seções">
+                <a href="#inicio" class="side-link" data-ir="inicio"><span aria-hidden="true">🏠</span> Início</a>
+
+                <p class="side-grupo">Leitura</p>
+                <a href="#continuar" class="side-link" data-ir="continuar"><span aria-hidden="true">🔖</span> Continuar lendo</a>
+                <a href="#explorar" class="side-link" data-ir="explorar"><span aria-hidden="true">🔭</span> Explorar histórias</a>
+                <a href="#catalogo" class="side-link" data-ir="catalogo"><span aria-hidden="true">📖</span> Catálogo de livros</a>
+                <a href="#academico" class="side-link" data-ir="academico"><span aria-hidden="true">🎓</span> Obras acadêmicas</a>
+
+                <p class="side-grupo">Meus textos</p>
+                <a href="#biblioteca" class="side-link" data-ir="biblioteca"><span aria-hidden="true">📚</span> Minha biblioteca</a>
+                <a href="../obras/escrever_obra.html" class="side-link side-destaque"><span aria-hidden="true">✍️</span> Escrever uma obra</a>
+
+                <p class="side-grupo">Conta</p>
+                <a href="#perfil" class="side-link" data-ir="perfil"><span aria-hidden="true">👤</span> Meu perfil</a>
+                <a href="../sobre-nos.html" class="side-link"><span aria-hidden="true">ℹ️</span> Sobre nós</a>
+            </nav>
+
+            <button type="button" id="btn-sair" class="btn-secondary side-sair">Sair</button>
+        </aside>
+
+        <div class="conteudo-wrap">
+
+            <main class="reader-dashboard">
+
+                <!-- INÍCIO -->
+                <section data-secao="inicio">
+                    <div class="welcome-section">
+                        <p class="hero-subtitle">SEU ESPAÇO LITERÁRIO</p>
+                        <h1 tabindex="-1">Bem-vindo ao seu universo!</h1>
+                        <p>Escolha uma seção no menu ou comece por um dos atalhos abaixo.</p>
+                    </div>
+
+                    <div id="kits" class="kit-selector" role="group" aria-label="Kits temáticos"></div>
+
+                    <div id="banner" class="hero-banner" aria-live="polite">
+                        <span id="banner-badge" class="badge"></span>
+                        <h2 id="banner-title"></h2>
+                        <p id="banner-desc"></p>
+                    </div>
+
+                    <div id="continuar-inicio" class="continuar-destaque" hidden></div>
+
+                    <div class="atalhos">
+                        <a href="#explorar" class="atalho" data-ir="explorar">
+                            <span aria-hidden="true">🔭</span>
+                            <strong>Explorar histórias</strong>
+                            <small>Leia o que outros autores publicaram.</small>
+                        </a>
+                        <a href="#catalogo" class="atalho" data-ir="catalogo">
+                            <span aria-hidden="true">📖</span>
+                            <strong>Catálogo de livros</strong>
+                            <small>Livros em português, com dicas do seu kit.</small>
+                        </a>
+                        <a href="#academico" class="atalho" data-ir="academico">
+                            <span aria-hidden="true">🎓</span>
+                            <strong>Obras acadêmicas</strong>
+                            <small>E-books de acesso público, com resumo.</small>
+                        </a>
+                        <a href="#biblioteca" class="atalho" data-ir="biblioteca">
+                            <span aria-hidden="true">📚</span>
+                            <strong>Minha biblioteca</strong>
+                            <small>Seus rascunhos e obras publicadas.</small>
+                        </a>
+                        <a href="../obras/escrever_obra.html" class="atalho atalho-destaque">
+                            <span aria-hidden="true">✍️</span>
+                            <strong>Escrever uma obra</strong>
+                            <small>Transforme suas ideias em uma história.</small>
+                        </a>
+                    </div>
+                </section>
+
+<!-- CONTINUAR LENDO -->
+                <section data-secao="continuar" class="library-section" hidden>
+                    <h2 tabindex="-1">Continuar lendo</h2>
+                    <p>As histórias que você começou, no ponto em que parou.</p>
+
+                    <div id="lista-continuar" class="books-grid">
+                        <p id="mensagem-continuar">Carregando suas leituras...</p>
+                    </div>
+                </section>
+
+                <!-- EXPLORAR -->
+                <section data-secao="explorar" class="library-section" hidden>
+                    <h2 tabindex="-1">Explorar histórias</h2>
+                    <p>Obras publicadas por outros autores da comunidade.</p>
+
+                    <div id="lista-explorar" class="books-grid">
+                        <p id="mensagem-explorar">Carregando histórias...</p>
+                    </div>
+                </section>
+
+                <!-- CATÁLOGO -->
+                <section data-secao="catalogo" class="library-section" hidden>
+                    <h2 tabindex="-1">Catálogo de livros</h2>
+                    <p>Livros em português do catálogo da Open Library, com dicas do seu kit.</p>
+
+                    <form id="form-catalogo" class="catalog-form" role="search">
+                        <input type="search" id="busca-catalogo" placeholder="Busque por título ou autor..."
+                            maxlength="100" autocomplete="off" aria-label="Buscar livros">
+                        <button type="submit" class="btn-primary">Buscar</button>
+                    </form>
+
+                    <h3 id="titulo-catalogo" class="catalog-title"></h3>
+
+                    <div id="lista-catalogo" class="books-grid catalog-grid"></div>
+                    <p id="mensagem-catalogo" class="catalog-message" role="status">Carregando livros...</p>
+
+                    <button type="button" id="mais-catalogo" class="btn-secondary load-more" hidden>Carregar mais</button>
+
+                    <p class="book-meta">Dados e capas: Open Library (openlibrary.org).</p>
+                </section>
+
+                <!-- OBRAS ACADÊMICAS -->
+                <section data-secao="academico" class="library-section" hidden>
+                    <h2 tabindex="-1">Obras acadêmicas</h2>
+                    <p>E-books e trabalhos de acesso público, com um resumo para você decidir o que ler.</p>
+
+                    <p class="academic-aviso">
+                        Área em construção: por enquanto mostramos uma obra de demonstração.
+                        O botão sempre abre a fonte original, onde a obra é publicada.
+                    </p>
+
+                    <div id="lista-academico" class="academic-list">
+                        <p id="mensagem-academico" class="catalog-message">Carregando obras...</p>
+                    </div>
+                </section>
+
+                <!-- MINHA BIBLIOTECA -->
+                <section data-secao="biblioteca" class="library-section" hidden>
+                    <h2 tabindex="-1">Minha biblioteca</h2>
+                    <p>Suas obras, rascunhos e histórias publicadas.</p>
+
+                    <div id="lista-obras" class="books-grid">
+                        <p id="mensagem-biblioteca">Carregando sua biblioteca...</p>
+                    </div>
+
+                    <p><a href="../obras/escrever_obra.html" class="btn-primary">Escrever uma obra</a></p>
+                </section>
+
+                <!-- PERFIL -->
+                <section data-secao="perfil" hidden>
+
+                    <div class="perfil-cartao">
+                        <div class="perfil-info">
+                            <h2 tabindex="-1">Meu perfil</h2>
+                            <p id="nome-usuario" class="perfil-nome">Leitor do Reading Universe</p>
+                            <p id="email-usuario" class="perfil-email"></p>
+                            <p id="kit-nome" class="perfil-kit"></p>
+                        </div>
+
+                        <div class="perfil-foto">
+                            <div id="avatar" class="avatar avatar-grande" aria-hidden="true"></div>
+                            <button type="button" id="btn-alterar-foto" class="btn-secondary">Alterar foto</button>
+                        </div>
+                    </div>
+
+                    <div class="library-section">
+                        <h3 class="perfil-subtitulo">Aparência</h3>
+                        <p>Escolha o tema que deixa a leitura mais confortável para você.</p>
+
+                        <div data-seletor-tema></div>
+                    </div>
+
+                    <div class="library-section">
+                        <h3 id="titulo-favoritas" class="perfil-subtitulo">Obras favoritas</h3>
+                        <p>As histórias que você marcou com ♥ para retomar a leitura quando quiser.</p>
+
+                        <div id="lista-favoritas" class="books-grid" aria-labelledby="titulo-favoritas">
+                            <p id="mensagem-favoritas">Carregando suas favoritas...</p>
+                        </div>
+                    </div>
+
+                </section>
+
+            </main>
+
+            <footer class="site-footer">
+                <p>&copy; 2026 Reading Universe. Todos os direitos reservados. · <a href="../sobre-nos.html">Sobre nós</a></p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Detalhes da obra -->
+    <div id="bookModal" class="modal-overlay" hidden>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" id="closeModalBtn" class="close-modal" aria-label="Fechar">&times;</button>
+
+            <h2 id="modalTitle"></h2>
+            <p id="modalAutor" class="book-meta"></p>
+            <p id="modalSynopsis"></p>
+
+            <div id="modalFavorito"></div>
+
+            <a id="btnComecarLeitura" class="btn-primary" href="#">Começar leitura ➔</a>
+        </div>
+    </div>
+
+    <!-- Escolha da foto de perfil -->
+    <div id="fotoModal" class="modal-overlay" hidden>
+        <div class="modal-box modal-foto" role="dialog" aria-modal="true" aria-labelledby="tituloFoto">
+            <button type="button" id="fecharFotoBtn" class="close-modal" aria-label="Fechar">&times;</button>
+
+            <h2 id="tituloFoto">Escolha sua foto</h2>
+
+            <h3 class="foto-subtitulo">Personagens da literatura</h3>
+            <div id="grade-personagens" class="grade-personagens" role="group" aria-label="Personagens"></div>
+
+            <h3 class="foto-subtitulo">Sua própria foto</h3>
+            <input type="file" id="arquivo-foto" accept="image/png,image/jpeg" aria-label="Escolher uma foto do computador">
+            <p class="book-meta">PNG ou JPG. A imagem é recortada em quadrado e reduzida automaticamente.</p>
+
+            <button type="button" id="btn-avatar-padrao" class="btn-secondary">Usar o avatar do meu kit</button>
+
+            <p id="mensagem-foto" class="catalog-message" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <!-- Lumina Bot -->
+    <button type="button" id="btn-chat" class="chat-toggle" aria-label="Abrir chat do Lumina Bot" aria-expanded="false">💬</button>
+
+    <aside id="meuChat" class="chat-container" hidden aria-label="Lumina Bot">
+        <div class="chat-header">
+            <span>🤖 Lumina Bot</span>
+            <button type="button" id="btn-fechar-chat" class="chat-close" aria-label="Fechar chat">&times;</button>
+        </div>
+
+        <div id="mensagens" class="mensagens" role="log" aria-live="polite"></div>
+
+        <form id="form-chat" class="chat-form">
+            <input type="text" id="entrada" placeholder="Digite algo..." maxlength="300" autocomplete="off">
+            <button type="submit" class="btn-primary">Enviar</button>
+        </form>
+    </aside>
+
+</body>
+</html>

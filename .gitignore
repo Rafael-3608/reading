@@ -1,0 +1,20 @@
+# Dependências
+node_modules/
+
+# Dados do servidor: contas, senhas (hash), obras, fotos e a chave das sessões.
+# NUNCA devem ir para o repositório.
+servidor/dados/
+
+# Segredos e configurações locais
+.env
+.env.*
+
+# Arquivos temporários e de sistema
+*.tmp
+*.log
+*.zip
+Thumbs.db
+.DS_Store
+
+# Configurações do editor
+.vscode/

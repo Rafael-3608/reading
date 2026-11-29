@@ -1,0 +1,8 @@
+# Normaliza as quebras de linha (Windows x Linux) para evitar diferenças falsas.
+* text=auto
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary

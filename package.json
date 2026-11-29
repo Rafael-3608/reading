@@ -1,0 +1,13 @@
+{
+  "name": "reading-universe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma para leitores e escritores compartilharem histórias.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node servidor/servidor.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

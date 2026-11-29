@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Escreva e organize suas obras no Reading Universe.">
+
+    <title>Escrever obra | Reading Universe</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/escrever.css">
+
+
+    <!-- Arquivos carregados na ordem de dependência. -->
+    <script src="../js/utils/api.js" defer></script>
+    <script src="../js/auth/sessao.js" defer></script>
+    <script src="../js/utils/validacoes.js" defer></script>
+    <script src="../js/obras/capitulos.js" defer></script>
+    <script src="../js/obras/escrever_obra.js" defer></script>
+    <script src="../js/obras/contador.js" defer></script>
+    <script src="../js/obras/publicar.js" defer></script>
+    <link rel="icon" type="image/png" href="../imagens/logo-64.png">
+    <link rel="stylesheet" href="../css/temas.css">
+    <script src="../js/utils/tema.js"></script>
+</head>
+
+<body class="editor-page">
+
+    <header class="editor-header">
+        <a href="../index.html" class="editor-logo">
+            <img src="../imagens/logo-64.png" alt="" class="logo-img" width="40" height="40">
+            <span>Reading Universe</span>
+        </a>
+
+        <nav aria-label="Navegação do editor">
+            <a href="../leitores/leitores.html">Minha biblioteca</a>
+            <a href="../index.html">Página inicial</a>
+        </nav>
+    </header>
+
+    <main class="editor-container">
+
+        <section class="editor-intro">
+            <p class="editor-eyebrow">Seu espaço de criação</p>
+            <h1>Escreva sua história</h1>
+            <p>Transforme suas ideias em histórias e dê vida ao seu próprio universo literário.</p>
+        </section>
+
+        <div class="livro">
+
+            <!-- Página da esquerda: folha de rosto -->
+            <section class="pagina pagina-esq" aria-label="Folha de rosto">
+
+                <form id="form-obra">
+                    <input type="hidden" id="obra-id">
+
+                    <div class="editor-field">
+                        <label for="titulo-obra" class="rotulo">Título da obra</label>
+                        <input type="text" id="titulo-obra" class="titulo-impresso"
+                            placeholder="Título da sua história" maxlength="100" required>
+                        <span class="ornamento" aria-hidden="true">✦ ✦ ✦</span>
+                    </div>
+
+                    <div class="editor-field">
+                        <label for="sinopse-obra" class="rotulo">Sinopse</label>
+                        <div class="papel-pautado">
+                            <textarea id="sinopse-obra" rows="7" maxlength="1000"
+                                placeholder="Apresente sua história aos leitores..." required></textarea>
+                        </div>
+                        <p class="contador" data-para="sinopse-obra" data-max="1000"></p>
+                    </div>
+
+                    <div class="editor-actions">
+                        <button type="submit" class="editor-button">Salvar rascunho</button>
+                    </div>
+
+                    <p id="mensagem-obra" class="editor-message" role="status" aria-live="polite"></p>
+                </form>
+
+                <span class="num-pagina" aria-hidden="true">— i —</span>
+            </section>
+
+            <!-- Página da direita: capítulos -->
+            <section class="pagina pagina-dir" aria-label="Capítulos">
+
+                <h2 class="cabecalho-pagina">Capítulos</h2>
+                <p class="dica">Primeiro salve a obra na folha de rosto; depois escreva seus capítulos aqui.</p>
+
+                <form id="form-capitulo">
+                    <div class="editor-field">
+                        <label for="titulo-capitulo" class="rotulo">Título do capítulo</label>
+                        <input type="text" id="titulo-capitulo" class="titulo-capitulo"
+                            placeholder="Ex.: Capítulo 1 — O começo" maxlength="100" required>
+                    </div>
+
+                    <div class="editor-field">
+                        <label for="conteudo-capitulo" class="rotulo">Texto</label>
+                        <div class="papel-pautado">
+                            <textarea id="conteudo-capitulo" rows="10" maxlength="50000"
+                                placeholder="Comece a escrever seu capítulo..." required></textarea>
+                        </div>
+                        <p class="contador" data-para="conteudo-capitulo" data-max="50000"></p>
+                    </div>
+
+                    <div class="acoes-capitulo">
+                        <button type="submit" id="btn-salvar-capitulo" class="editor-button secondary">Adicionar capítulo</button>
+                        <button type="button" id="btn-cancelar-edicao" class="editor-button secondary" hidden>Cancelar edição</button>
+                    </div>
+
+                    <p id="mensagem-capitulo" class="editor-message" role="status" aria-live="polite"></p>
+                </form>
+
+                <h3 class="subtitulo">Índice</h3>
+                <ol id="lista-capitulos" class="chapter-list"></ol>
+
+                <span class="num-pagina" aria-hidden="true">— 1 —</span>
+            </section>
+
+        </div>
+
+        <section class="publicacao">
+            <h2>Publicação</h2>
+            <p>Quando sua obra estiver pronta, publique para que outros leitores possam lê-la.</p>
+
+            <button type="button" id="btn-publicar" class="editor-button publish-button">Publicar obra</button>
+
+            <p id="mensagem-publicacao" class="editor-message" role="status" aria-live="polite"></p>
+
+            <div class="zona-perigo">
+                <button type="button" id="btn-despublicar" class="editor-button secondary" hidden>Voltar para rascunho</button>
+                <button type="button" id="btn-excluir" class="editor-button perigo" hidden>Excluir obra</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="editor-footer">
+        <p>Reading Universe — Onde histórias encontram universos.</p>
+    </footer>
+
+</body>
+
+</html>
